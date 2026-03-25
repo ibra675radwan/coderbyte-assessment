@@ -1,0 +1,41 @@
+//type_script
+
+import {Component } from '@angular/core';
+
+@Component({
+selector: 'app-root' ,
+templateUrl: '.app.component.html' ,
+styleUrl: ['./app .cpmponent.css']
+})
+export class AppComponent {
+
+searchWord: string = '';
+
+articles: string[] = [Hello My name is ibrahim i am a software engineer who'd like to be a frontend developer at Sowlutions] ;
+get filteredArticles(): string[] {
+if(!this.searchWord) return this.articles;
+return this.articles.filter(article=>
+article.toLowerCase(). include (this.searchWord.tolowerCase()));
+}
+highlight(text: string): string {
+if(!this.searchWord) return text;
+}}
+
+//Html
+
+<h2>Search</h2>
+<input
+type="text"
+[(ngModel)] = "searchWord"
+placeholder= "Search..."
+/>
+<p>{{ filteredArticles.length}} posts were found.</p>
+<div *ngFor= "let article of filteredArticles' class="post">
+<span [innerHTML]= "highlight(article)"></span>
+
+
+
+
+
+
+
